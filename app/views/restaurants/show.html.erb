@@ -1,0 +1,20 @@
+<div class="container">
+  <h1>Restaurant Profil</h1>
+  <li class="list-group-item">
+    <%= @restaurant.name %>
+    <span class="badge bg-secondary"><%= @restaurant.category %></span>
+      <p class="mb-0 text-muted"><%= @restaurant.address %></p>
+      <p class="mb-0 text-muted"><%= @restaurant.phone_number %></p>
+  </li>
+
+  <h3>All review's for <%= @restaurant.name %></h3>
+  <ul class="list-group">
+    <% @restaurant.reviews.each do |review| %>
+      <div class="list-group-item">
+        <%= review.content %>
+        </div>
+    <% end %>
+  </ul>
+
+  <%= link_to "Add a new review", new_restaurant_review_path(@restaurant) %>
+</div>
